@@ -1,0 +1,224 @@
+.itinerary-page {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: var(--space-3xl);
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.header-actions {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+/* Day Section */
+.day-section {
+  margin-bottom: var(--space-3xl);
+}
+
+.day-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-lg) var(--space-xl);
+  margin-bottom: var(--space-xl);
+  border-left: 4px solid var(--accent-teal);
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.day-title-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.day-badge {
+  background: var(--accent-teal-glow);
+  color: var(--accent-teal);
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  font-weight: 800;
+  font-size: var(--font-lg);
+  white-space: nowrap;
+}
+
+.day-title {
+  font-size: var(--font-xl);
+  font-weight: 700;
+  color: var(--text-white);
+  margin-bottom: 2px;
+}
+
+.day-date {
+  font-size: var(--font-sm);
+  color: var(--text-secondary);
+}
+
+.day-weather {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  background: var(--bg-primary);
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-subtle);
+}
+
+.weather-temp {
+  font-weight: 700;
+  color: var(--text-white);
+}
+
+.weather-cond {
+  font-size: var(--font-sm);
+  color: var(--text-secondary);
+}
+
+/* Activities Timeline */
+.activities-list {
+  padding-left: var(--space-lg);
+}
+
+.activity-item {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-sm);
+}
+
+.activity-time {
+  width: 90px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: var(--font-sm);
+  font-weight: 600;
+  color: var(--text-secondary);
+  padding-top: 14px;
+}
+
+.activity-connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 20px;
+  flex-shrink: 0;
+  padding-top: 18px;
+}
+
+.activity-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--bg-tertiary);
+  border: 2px solid var(--text-tertiary);
+  z-index: 2;
+}
+
+.activity-line {
+  width: 2px;
+  flex: 1;
+  background: var(--border-light);
+  margin-top: 4px;
+  margin-bottom: -18px; /* overlap next item */
+}
+
+.activity-card {
+  flex: 1;
+  padding: var(--space-lg);
+  margin-bottom: var(--space-md);
+}
+
+.activity-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--space-sm);
+}
+
+.activity-title {
+  font-size: var(--font-lg);
+  font-weight: 600;
+  color: var(--text-white);
+}
+
+.activity-cost {
+  font-size: var(--font-sm);
+  font-weight: 600;
+  color: var(--accent-amber);
+  background: var(--accent-amber-glow);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+}
+
+.activity-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  align-items: center;
+}
+
+.meta-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--font-sm);
+  color: var(--text-secondary);
+}
+
+.meta-tag {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--font-xs);
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Category Colors */
+.type-food { color: var(--agent-food); }
+.type-food.meta-tag { background: rgba(34, 197, 94, 0.1); }
+.type-food.activity-dot { border-color: var(--agent-food); background: rgba(34, 197, 94, 0.2); }
+
+.type-transport { color: var(--agent-transport); }
+.type-transport.meta-tag { background: rgba(139, 92, 246, 0.1); }
+.type-transport.activity-dot { border-color: var(--agent-transport); background: rgba(139, 92, 246, 0.2); }
+
+.type-accommodation { color: var(--agent-accommodation); }
+.type-accommodation.meta-tag { background: rgba(59, 130, 246, 0.1); }
+.type-accommodation.activity-dot { border-color: var(--agent-accommodation); background: rgba(59, 130, 246, 0.2); }
+
+.type-adventure { color: var(--accent-coral); }
+.type-adventure.meta-tag { background: var(--accent-coral-glow); }
+.type-adventure.activity-dot { border-color: var(--accent-coral); background: var(--accent-coral-glow); }
+
+.type-sightseeing, .type-cultural, .type-heritage { color: var(--agent-tour); }
+.type-sightseeing.meta-tag, .type-cultural.meta-tag, .type-heritage.meta-tag { background: rgba(245, 158, 11, 0.1); }
+.type-sightseeing.activity-dot, .type-cultural.activity-dot, .type-heritage.activity-dot { border-color: var(--agent-tour); background: rgba(245, 158, 11, 0.2); }
+
+.type-leisure, .type-wellness, .type-shopping, .type-nightlife { color: var(--accent-cyan); }
+.type-leisure.meta-tag, .type-wellness.meta-tag, .type-shopping.meta-tag, .type-nightlife.meta-tag { background: rgba(6, 182, 212, 0.1); }
+.type-leisure.activity-dot, .type-wellness.activity-dot, .type-shopping.activity-dot, .type-nightlife.activity-dot { border-color: var(--accent-cyan); background: rgba(6, 182, 212, 0.2); }
+
+@media (max-width: 768px) {
+  .day-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .activity-time {
+    width: 70px;
+    font-size: var(--font-xs);
+  }
+}

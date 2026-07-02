@@ -1,0 +1,254 @@
+# =============================================================================
+# Multi-Agent AI Travel Planning System — .gitignore
+# Java 21 | Spring Boot 3 | Spring Cloud Microservices | Maven | Docker
+# =============================================================================
+
+
+# =============================================================================
+# SECRETS & ENVIRONMENT — NEVER COMMIT THESE
+# =============================================================================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.keystore
+*.jks
+*.p12
+secrets/
+vault/
+
+
+# =============================================================================
+# MAVEN BUILD OUTPUT
+# =============================================================================
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.properties
+
+
+# =============================================================================
+# COMPILED JAVA
+# =============================================================================
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+hs_err_pid*
+replay_pid*
+
+
+# =============================================================================
+# SPRING BOOT
+# =============================================================================
+# Spring Boot DevTools
+spring-devtools.properties
+
+# Spring Boot fat JARs (managed by Maven, not committed)
+**/target/*.jar
+
+# Application secrets (use .env.example as template)
+**/src/main/resources/application-prod.properties
+**/src/main/resources/application-prod.yml
+**/src/main/resources/application-local.properties
+**/src/main/resources/application-local.yml
+
+
+# =============================================================================
+# DOCKER
+# =============================================================================
+# Never commit actual environment files used by Docker
+docker-compose.override.yml
+.docker/
+
+# Docker volumes (data directories mounted locally)
+postgres-data/
+redis-data/
+kafka-data/
+grafana-data/
+prometheus-data/
+
+
+# =============================================================================
+# LOGS
+# =============================================================================
+*.log
+*.log.*
+logs/
+log/
+**/logs/
+spring.log
+
+
+# =============================================================================
+# INTELLIJ IDEA
+# =============================================================================
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+.idea_modules/
+atlassian-ide-plugin.xml
+com_crashlytics_export_strings.xml
+crashlytics.properties
+crashlytics-build.properties
+fabric.properties
+
+
+# =============================================================================
+# VISUAL STUDIO CODE
+# =============================================================================
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json.example
+*.code-workspace
+
+
+# =============================================================================
+# ECLIPSE
+# =============================================================================
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
+
+
+# =============================================================================
+# NETBEANS
+# =============================================================================
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+
+# =============================================================================
+# OPERATING SYSTEM
+# =============================================================================
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+
+# =============================================================================
+# NODE / FRONTEND PROTOTYPE
+# =============================================================================
+prototype/node_modules/
+prototype/dist/
+prototype/.vite/
+prototype/coverage/
+
+
+# =============================================================================
+# TESTING & COVERAGE
+# =============================================================================
+**/target/surefire-reports/
+**/target/failsafe-reports/
+**/target/site/jacoco/
+coverage/
+*.exec
+
+
+# =============================================================================
+# TEMPORARY FILES
+# =============================================================================
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+.cache/
+tmp/
+temp/
+
+
+# =============================================================================
+# POSTMAN / API TESTING
+# =============================================================================
+# Commit collection files, but not environment files (contain secrets)
+postman/environments/
+*.postman_environment.json
+
+
+# =============================================================================
+# MONITORING DATA (generated at runtime)
+# =============================================================================
+monitoring/data/
+grafana/data/
+
+
+# =============================================================================
+# WHAT TO ALWAYS COMMIT (overrides above rules)
+# =============================================================================
+# Maven wrapper — commit this so CI doesn't need Maven installed
+!.mvn/
+!mvnw
+!mvnw.cmd
+
+# Example env file — commit this as a template
+!.env.example
+
+# Docker Compose base file — commit this
+!docker-compose.yml
+
+# Prometheus config — commit this
+!monitoring/prometheus.yml
+
+# Flyway migration scripts — ALWAYS commit these
+!**/src/main/resources/db/migration/

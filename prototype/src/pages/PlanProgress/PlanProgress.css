@@ -1,0 +1,106 @@
+.progress-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - var(--navbar-height));
+  padding: var(--space-4xl) 0;
+}
+
+.progress-header {
+  text-align: center;
+  margin-bottom: var(--space-4xl);
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.progress-logo {
+  color: var(--accent-teal);
+  margin-bottom: var(--space-lg);
+  display: inline-block;
+  filter: drop-shadow(0 0 20px rgba(0, 212, 170, 0.4));
+}
+
+.animate-spin-slow {
+  animation: spin 3s linear infinite;
+}
+
+.main-progress-bar {
+  height: 8px;
+  background: var(--bg-glass);
+  border-radius: var(--radius-full);
+  margin: var(--space-xl) 0 var(--space-sm);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-teal), var(--accent-purple), var(--accent-blue));
+  background-size: 200% 100%;
+  border-radius: var(--radius-full);
+  transition: width 0.3s ease;
+  animation: gradientShift 2s linear infinite;
+}
+
+.progress-text {
+  font-size: var(--font-sm);
+  color: var(--text-secondary);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+/* Orchestration Grid */
+.orchestration-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-md);
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.agent-status-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  transition: all var(--transition-base);
+}
+
+.agent-status-card.running {
+  border-color: var(--agent-color);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
+  transform: translateY(-2px);
+}
+
+.agent-status-card.completed {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: linear-gradient(to right, var(--bg-card), rgba(255, 255, 255, 0.02));
+}
+
+.agent-status-card.pending {
+  opacity: 0.5;
+}
+
+.status-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.status-info h3 {
+  font-size: var(--font-base);
+  font-weight: 600;
+  color: var(--text-white);
+  margin-bottom: 2px;
+}
+
+.status-info p {
+  font-size: var(--font-sm);
+  color: var(--text-secondary);
+}
+
+.agent-status-card.running .status-info h3 {
+  color: var(--agent-color);
+}
